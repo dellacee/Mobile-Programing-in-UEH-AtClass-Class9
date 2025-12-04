@@ -1,0 +1,90 @@
+package com.example.buoi9.view
+
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.buoi9.R
+import com.example.buoi9.databinding.ActivityMainBinding
+import com.example.buoi9.databinding.DialogAddExpenseBinding
+import com.example.buoi9.model.ExpenseModel
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var dbRef : DatabaseReference
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+
+       // setContentView(R.layout.activity_main)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        initFirebaseDatabase()
+        binding.btnInsert.setOnClickListener {
+            callDialogExpense()
+
+        }
+    }
+
+
+    private fun callDialogExpense() {
+        val dialogBinding = DialogAddExpenseBinding.inflate(layoutInflater)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Add Expense")
+            .setView(dialogBinding.root)
+            .setPositiveButton("Add") { _, _ ->
+                val idItem = dbRef.push().key
+                val title = dialogBinding.etTitle.text.toString()
+                val amount = dialogBinding.etAmount.text.toString().toDoubleOrNull() ?: 0.0
+                val category = dialogBinding.etCategory.text.toString()
+                val date = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date())
+
+                val expense = ExpenseModel(
+                    id = idItem,
+                    title = title,
+                    amount = amount,
+                    category = category,
+                    date = date.toString()
+                )
+                //viewModel.insertExpense(expense)
+            saveExpenseToFirebase(expense)
+            }
+            .setNegativeButton("Cancel", null)
+            .create()
+
+        dialog.show()
+
+    }
+
+
+private fun initFirebaseDatabase() {
+    dbRef = FirebaseDatabase.getInstance().getReference("expenses")
+}
+
+private fun MainActivity.saveExpenseToFirebase(expense: ExpenseModel) {
+    dbRef.child(expense.id ?: "").setValue(expense)
+        .addOnSuccessListener {
+            Toast.makeText(this, "Expense added successfully", Toast.LENGTH_SHORT).show()
+        }
+        .addOnFailureListener {
+            Toast.makeText(this, "Failed to add expense", Toast.LENGTH_SHORT).show()
+        }
+
+}}

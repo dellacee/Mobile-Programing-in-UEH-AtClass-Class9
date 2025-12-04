@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "230902890208",
+    "firebase_url": "https://buoi9-36ec0-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "buoi9-36ec0",
+    "storage_bucket": "buoi9-36ec0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230902890208:android:bacf1474f5aeb8864ada85",
+        "android_client_info": {
+          "package_name": "com.example.buoi9"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZuB0nj16kIMSY8xLDGgfA0kxzdRsfhn0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
