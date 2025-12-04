@@ -13,13 +13,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:background="#91E6F0"
         android:text="Load Firebase" />
 
     <ListView
         android:id="@+id/lvExpenses"
         android:layout_width="match_parent"
         android:layout_height="578dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:background="#FFD525" />
 
     <Button
         android:id="@+id/btnInsert"
